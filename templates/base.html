@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SafeRoute</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: #f5f7fa;
+      }
+      .card {
+        border-radius: 15px;
+      }
+      .navbar-brand {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-dark bg-dark px-3">
+      <a class="navbar-brand" href="/contacts/">🛡️ SafeRoute</a>
+
+      <div class="d-flex gap-2">
+        <a class="btn btn-light btn-sm" href="/contacts/">📇 Contacts</a>
+
+        <!-- SOS BUTTON -->
+        <button class="btn btn-danger btn-sm fw-bold" onclick="checkSOS()">
+          🚨 SOS
+        </button>
+
+        <a class="btn btn-warning btn-sm" href="/logout/">Logout</a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">{% block content %}{% endblock %}</div>
+
+    <script>
+      function checkSOS(){
+          let count = {{ contacts|length|default:0 }};
+          if(count === 0){
+              alert("⚠️ First add emergency contact!");
+          } else {
+              alert("🚨 SOS Alert Sent!");
+          }
+      }
+    </script>
+  </body>
+</html>

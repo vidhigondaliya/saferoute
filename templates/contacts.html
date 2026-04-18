@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="card shadow p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>📇 Emergency Contacts</h4>
+  </div>
+
+  {% if contacts %}
+  <table class="table table-hover">
+    <tr>
+      <th>Name</th>
+      <th>Relation</th>
+      <th>Phone</th>
+      <th>Action</th>
+    </tr>
+
+    {% for c in contacts %}
+    <tr>
+      <td>{{c.name}}</td>
+      <td>{{c.relation}}</td>
+      <td>{{c.phone}}</td>
+      <td>
+        <a href="/delete/{{c.id}}" class="btn btn-danger btn-sm">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <!-- SOS BUTTON INSIDE -->
+  <div class="text-center mt-4">
+    <button
+      class="btn btn-danger btn-lg"
+      onclick="alert('🚨 SOS Sent to Contacts!')"
+    >
+      🚨 EMERGENCY SOS
+    </button>
+  </div>
+
+  {% else %}
+
+  <div class="text-center p-5">
+    <h5 class="text-muted">No contacts found</h5>
+    <p>Add your first emergency contact</p>
+    <a href="/add/" class="btn btn-primary">Add Contact</a>
+  </div>
+
+  {% endif %}
+</div>
+
+{% endblock %}
